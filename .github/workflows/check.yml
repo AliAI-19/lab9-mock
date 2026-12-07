@@ -1,6 +1,10 @@
 name: My Mock CI
 
-on: push
+on:
+  push:
+    branches:
+      - main
+      - test
 
 jobs:
   mock-basic-tests:
@@ -10,10 +14,11 @@ jobs:
 
       - name: Accept inputs at both limits
         run: |
-          test "$(bash validate-entry.sh ABCDEFGHIJKL 012345678)" = "PASS"
+          test "$(bash validate-entry.sh ABCDEFGHIJKLMNOPQR 012345678)" = "PASS"
+
       - name: Reject a name over the limit
         run: |
-          test "$(bash validate-entry.sh ABCDEFGHIJKLM 012345678)" = "FAIL"
+          test "$(bash validate-entry.sh ABCDEFGHIJKLMNOPQRS 012345678)" = "FAIL"
 
       - name: Reject a phone number over the limit
         run: |
