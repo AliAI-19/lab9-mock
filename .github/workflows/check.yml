@@ -1,0 +1,20 @@
+name: My Mock CI
+
+on: push
+
+jobs:
+  mock-basic-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Accept inputs at both limits
+        run: |
+          test "$(bash validate-entry.sh ABCDEFGHIJKL 012345678)" = "PASS"
+      - name: Reject a name over the limit
+        run: |
+          test "$(bash validate-entry.sh ABCDEFGHIJKLM 012345678)" = "FAIL"
+
+      - name: Reject a phone number over the limit
+        run: |
+          test "$(bash validate-entry.sh ABCDEFGHIJKL 0123456789)" = "FAIL"
